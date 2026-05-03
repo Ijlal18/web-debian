@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Computing Learning - Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- NAVBAR -->
+    <nav class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-emerald-500 drop-shadow-md" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                </svg>
+                <div class="text-2xl font-bold tracking-tight">Cloud<span class="text-emerald-500">Edu</span></div>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#home" class="hover:text-emerald-200 transition">Home</a>
+                <a href="#about" class="hover:text-emerald-200 transition">Apa itu Cloud?</a>
+                <a href="#materi" class="hover:text-emerald-200 transition">Materi Kelas</a>
+                <a href="#kesan" class="hover:text-emerald-200 transition">Kesan</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HOME -->
+    <header id="home" class="relative text-white py-32 px-6 overflow-hidden select-none">
+        <!-- Background Slider -->
+        <div class="absolute inset-0 z-0">
+            <!-- Overlay to make images "samar" (faded/darkened) -->
+            <div class="absolute inset-0 bg-slate-900/70 z-10"></div>
+            <!-- Slider Wrapper -->
+            <div id="homeSlider" class="flex w-full h-full transition-transform duration-700 ease-in-out">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop"
+                    class="w-full h-full object-cover flex-shrink-0 pointer-events-none" alt="Cloud Background 1">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=2070&auto=format&fit=crop"
+                    class="w-full h-full object-cover flex-shrink-0 pointer-events-none" alt="Cloud Background 2">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2034&auto=format&fit=crop"
+                    class="w-full h-full object-cover flex-shrink-0 pointer-events-none" alt="Cloud Background 3">
+
+            </div>
+        </div>
+
+        <div class="container mx-auto text-center relative z-20">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Belajar Cloud Computing</h1>
+            <p class="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto drop-shadow-md">
+                Hai, aku <span class="text-emerald-500">Ijlal!</span> Selamat datang di webku! Disini aku akan membahas tentang materi cloud computing
+            </p>
+            <a href="#about"
+                class="inline-block mt-8 bg-emerald-500 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-emerald-600 transition relative z-30">Mulai
+                Belajar</a>
+        </div>
+
+        <!-- Tombol Navigasi Manual Slider Home -->
+        <button onclick="moveHomeSlider(-1)"
+            class="absolute left-4 top-1/2 -translate-y-1/2 z-30 text-white bg-white/20 hover:bg-white/40 w-12 h-12 rounded-full flex items-center justify-center transition backdrop-blur-sm hidden md:flex cursor-pointer">
+            &#10094;
+        </button>
+        <button onclick="moveHomeSlider(1)"
+            class="absolute right-4 top-1/2 -translate-y-1/2 z-30 text-white bg-white/20 hover:bg-white/40 w-12 h-12 rounded-full flex items-center justify-center transition backdrop-blur-sm hidden md:flex cursor-pointer">
+            &#10095;
+        </button>
+    </header>
+
+    <!-- SECTION 2: APA ITU CLOUD COMPUTING -->
+    <section id="about" class="py-20 px-6 container mx-auto">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold mb-6 border-b-4 border-emerald-500 inline-block">Apa itu Cloud Computing?
+                </h2>
+                <p class="text-gray-600 leading-relaxed text-lg mb-4" style="text-align: justify;">
+                    Cloud Computing adalah pengiriman berbagai layanan melalui internet. Sumber daya yang dimaksud
+                    termasuk aplikasi seperti penyimpanan data, server, database, jaringan, dan perangkat lunak.
+                </p>
+                <p class="text-gray-600 leading-relaxed text-lg mb-4" style="text-align: justify;">
+                    Alih-alih menyimpan file di hard drive lokal atau perangkat penyimpanan eksternal, penyimpanan
+                    berbasis cloud memungkinkan Anda menyimpan file ke database jarak jauh selama Anda memiliki akses
+                    internet.
+                </p>
+            </div>
+            <!-- KOLOM JENIS LAYANAN CLOUD (SLIDER DENGAN NAVIGASI) -->
+            <div class="md:w-1/2 relative group">
+                <!-- Tombol Navigasi Kiri -->
+                <button onclick="scrollSlider('left')"
+                    class="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-emerald-900 w-10 h-10 rounded-full shadow-md flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 border border-emerald-100">
+                    &#10094;
+                </button>
+
+                <!-- Wrapper Slider -->
+                <div id="cloudSlider"
+                    class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 pb-4 no-scrollbar"
+                    style="scrollbar-width: none; -ms-overflow-style: none;">
+
+                    
+
+                    <!-- Slide 1: SaaS -->
+                    <div
+                        class="min-w-full snap-center bg-emerald-100 p-8 rounded-2xl shadow-inner border border-emerald-200">
+                        <span
+                            class="bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase">SaaS</span>
+                        <h3 class="text-xl font-bold text-emerald-900 mt-3">Software as a Service</h3>
+                        <p class="text-emerald-800 mt-2 leading-relaxed" style="text-align: justify;">
+                            Layanan perangkat lunak yang siap pakai. Pengguna hanya perlu menggunakan aplikasi tanpa
+                            harus mengelola server.
+                        </p>
+                        <p class="text-sm text-emerald-600 mt-4 font-semibold italic">Contoh: Google Drive, Microsoft
+                            365, Zoom.</p>
+                    </div>
+
+                    <!-- Slide 2: PaaS -->
+                    <div
+                        class="min-w-full snap-center bg-emerald-100 p-8 rounded-2xl shadow-inner border border-emerald-200">
+                        <span
+                            class="bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase">PaaS</span>
+                        <h3 class="text-xl font-bold text-emerald-900 mt-3">Platform as a Service</h3>
+                        <p class="text-emerald-800 mt-2 leading-relaxed" style="text-align: justify;">
+                            Menyediakan platform bagi developer untuk membuat aplikasi tanpa pusing memikirkan
+                            infrastruktur.
+                        </p>
+                        <p class="text-sm text-emerald-600 mt-4 font-semibold italic">Contoh: Google App Engine, Heroku,
+                            AWS Elastic Beanstalk.</p>
+                    </div>
+
+                    <!-- Slide 3: IaaS -->
+                    <div
+                        class="min-w-full snap-center bg-emerald-100 p-8 rounded-2xl shadow-inner border border-emerald-200">
+                        <span
+                            class="bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase">IaaS</span>
+                        <h3 class="text-xl font-bold text-emerald-900 mt-3">Infrastructure as a Service</h3>
+                        <p class="text-emerald-800 mt-2 leading-relaxed style=" text-align: justify;">
+                            Penyewaan sumber daya komputasi dasar seperti server, penyimpanan, dan jaringan secara
+                            virtual.
+                        </p>
+                        <p class="text-sm text-emerald-600 mt-4 font-semibold italic">Contoh: AWS EC2, Microsoft Azure,
+                            Google Compute Engine.</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Navigasi Kanan -->
+                <button onclick="scrollSlider('right')"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-emerald-900 w-10 h-10 rounded-full shadow-md flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 border border-emerald-100">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <!-- SCRIPT JAVASCRIPT -->
+            <script>
+                // --- Script untuk Section About (Cloud Slider) ---
+                function scrollSlider(direction) {
+                    const slider = document.getElementById('cloudSlider');
+                    const scrollAmount = slider.clientWidth; // Mengambil lebar slider saat ini
+
+                    if (direction === 'left') {
+                        slider.scrollBy({
+                            left: -scrollAmount,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        slider.scrollBy({
+                            left: scrollAmount,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+
+                // --- Script untuk Section Home (Background Slider dengan Swipe) ---
+                let currentHomeSlide = 0;
+                const homeSlidesCount = 3;
+                const homeSlider = document.getElementById('homeSlider');
+                let autoSlideInterval;
+
+                function moveHomeSlider(direction) {
+                    currentHomeSlide = (currentHomeSlide + direction + homeSlidesCount) % homeSlidesCount;
+                    updateHomeSlider();
+                    resetAutoSlide();
+                }
+
+                function updateHomeSlider() {
+                    if (homeSlider) {
+                        homeSlider.style.transform = `translateX(-${currentHomeSlide * 100}%)`;
+                    }
+                }
+
+                function startAutoSlide() {
+                    autoSlideInterval = setInterval(() => {
+                        moveHomeSlider(1);
+                    }, 5000);
+                }
+
+                function resetAutoSlide() {
+                    clearInterval(autoSlideInterval);
+                    startAutoSlide();
+                }
+
+                // Inisialisasi Auto Slide
+                startAutoSlide();
+
+                // Dukungan Swipe untuk Touch Devices
+                let touchStartX = 0;
+                let touchEndX = 0;
+                const homeHeader = document.getElementById('home');
+
+                if (homeHeader) {
+                    homeHeader.addEventListener('touchstart', e => {
+                        touchStartX = e.changedTouches[0].screenX;
+                    }, { passive: true });
+
+                    homeHeader.addEventListener('touchend', e => {
+                        touchEndX = e.changedTouches[0].screenX;
+                        handleSwipe();
+                    }, { passive: true });
+                }
+
+                function handleSwipe() {
+                    const swipeThreshold = 50;
+                    if (touchStartX - touchEndX > swipeThreshold) {
+                        moveHomeSlider(1); // Geser ke kiri (Next)
+                    }
+                    if (touchEndX - touchStartX > swipeThreshold) {
+                        moveHomeSlider(-1); // Geser ke kanan (Prev)
+                    }
+                }
+            </script>
+        </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MATERI PEMBELAJARAN -->
+    <section id="materi" class="py-20 bg-gray-100 px-6">
+        <div class="container mx-auto text-center mb-12">
+            <h2 class="text-3xl font-bold">Materi Pembelajaran Laboratorium Cloud Computing</h2>
+            <p class="text-gray-500 mt-2">Topik utama yang telah kita pelajari bersama.</p>
+        </div>
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition flex flex-col items-center text-center">
+                <img src="images.png" alt="Oracle VirtualBox Logo" class="h-16 w-auto mb-4 object-contain">
+                <h3 class="text-xl font-semibold mb-2">Install Oracle VirtualBox</h3>
+                <p class="text-gray-600">Instalasi dan pengenalan hypervisor VirtualBox untuk pembuatan mesin virtual.</p>
+            </div>
+            <!-- Card 2 -->
+            <div
+                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition flex flex-col items-center text-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/Openlogo-debianV2.svg" alt="Debian Logo" class="h-16 w-auto mb-4 object-contain">
+                <h3 class="text-xl font-semibold mb-2">Install Debian</h3>
+                <p class="text-gray-600">Langkah-langkah instalasi sistem operasi server Linux Debian secara virtual.
+                </p>
+            </div>
+            <!-- Card 3 -->
+            <div
+                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition flex flex-col items-center text-center">
+                <div class="text-emerald-600 text-5xl mb-4">🖥️</div>
+                <h3 class="text-xl font-semibold mb-2">Konfigurasi IP Static</h3>
+                <p class="text-gray-600">Pengaturan alamat jaringan IP Static pada server agar konsisten dan mudah
+                    diakses.</p>
+            </div>
+            <!-- Card 4 -->
+            <div
+                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition flex flex-col items-center text-center lg:col-start-1 lg:ml-auto">
+                <div class="text-emerald-600 text-5xl mb-4">🔗</div>
+                <h3 class="text-xl font-semibold mb-2">Konfigurasi Domain</h3>
+                <p class="text-gray-600">Implementasi dan konfigurasi DNS (Domain Name System) untuk resolusi nama
+                    domain lokal.</p>
+            </div>
+            <!-- Card 5 -->
+            <div
+                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition flex flex-col items-center text-center lg:col-start-2 lg:mr-auto">
+                <div class="text-emerald-600 text-5xl mb-4">🌐</div>
+                <h3 class="text-xl font-semibold mb-2">Konfigurasi Web</h3>
+                <p class="text-gray-600">Instalasi Web Server untuk meng-hosting dan mengelola layanan halaman web.</p>
+            </div>
+        </div>
+        <div class="text-center mt-12 flex flex-col sm:flex-row justify-center items-center gap-4 flex-wrap">
+            <a href="detail-materi.html" class="inline-block bg-emerald-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-emerald-700 transition">Baca Penjelasan Detail Materi</a>
+            
+            <a href="LAPORAN PRAKTIKUM-UTS.pdf" target="_blank" class="inline-block bg-white text-emerald-600 border-2 border-emerald-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-emerald-50 transition flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                    <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+                </svg>
+                Lihat Laporan
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 4: KESAN PEMBELAJARAN -->
+    <section id="kesan" class="py-20 px-6 container mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-12">Kesan Pembelajaran</h2>
+        <div class="max-w-3xl mx-auto bg-white border border-gray-200 p-10 rounded-3xl shadow-xl italic relative">
+            <span class="text-6xl text-emerald-600 absolute top-4 left-4 font-serif">"</span>
+            <p class="text-xl text-gray-700 relative z-10 leading-relaxed">
+                Praktikum Cloud Computing ini memberikan pengalaman <em>hands-on</em> yang sangat berharga. Mulai dari instalasi hypervisor VirtualBox dan OS server Debian, hingga melakukan konfigurasi jaringan (IP Static), pemetaan DNS Domain, dan penyediaan layanan Web Server. Pengalaman membangun infrastruktur server dari nol ini sangat menantang dan membuat saya jauh lebih paham tentang cara kerja layanan internet di dunia nyata.
+            </p>
+            <div class="mt-6 font-bold text-emerald-600">— Mochammad Ijlal Annadhif</div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-10 text-center">
+        <p>&copy; 2026 UTS Cloud Computing Ijlal</p>
+    </footer>
+
+</body>
+
+</html>
